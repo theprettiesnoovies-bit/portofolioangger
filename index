@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio TKJ | Angger Tristan Bayumurti</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080710;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff0055;
+            --neon-purple: #8a2be2;
+            --text-color: #ffffff;
+            --text-secondary: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glow Background */
+        .glow-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.15) 0%, rgba(255, 0, 85, 0.1) 40%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            animation: pulse 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background: rgba(8, 7, 16, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .logo span {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 8% 4rem;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        /* Profile Photo Container with Upload Icon */
+        .profile-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5), 0 0 50px rgba(255, 0, 85, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .profile-img-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .profile-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Change Photo Overlay & Icon */
+        .change-photo-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: var(--neon-magenta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--neon-magenta);
+            transition: 0.3s;
+            border: 2px solid #fff;
+            z-index: 10;
+        }
+
+        .change-photo-btn:hover {
+            transform: scale(1.15) rotate(15deg);
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        #imageUpload {
+            display: none;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h3 {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            margin: 0.5rem 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .badge-tkj {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Details & Social Links */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-color);
+        }
+
+        .info-item i {
+            color: var(--neon-cyan);
+            width: 20px;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.4s;
+        }
+
+        .social-btn:hover {
+            color: #000;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        .social-btn.tiktok:hover { background: #ff0055; box-shadow: 0 0 20px #ff0055; color: #fff; }
+        .social-btn.instagram:hover { background: #e1306c; box-shadow: 0 0 20px #e1306c; color: #fff; }
+        .social-btn.youtube:hover { background: #ff0000; box-shadow: 0 0 20px #ff0000; color: #fff; }
+        .social-btn.facebook:hover { background: #1877f2; box-shadow: 0 0 20px #1877f2; color: #fff; }
+
+        /* Skills Section */
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .skills-section, .projects-section {
+            padding: 5rem 8%;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: #040308;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-info {
+                align-items: center;
+            }
+            .social-media {
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                display: none; /* Bisa dikembangkan menjadi burger menu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">TKJ<span>.PORTFOLIO</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Foto Profil & Tombol Ganti Foto -->
+        <div class="profile-container">
+            <div class="profile-img-box">
+                <!-- Foto Default Cyberpunk/Teknologi -->
+                <img id="profileImage" src="https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?auto=format&fit=crop&w=600&q=80" alt="Foto Profil Angger">
+            </div>
+            <!-- Ikon Kamera untuk Ganti Foto -->
+            <label for="imageUpload" class="change-photo-btn" title="Klik untuk ganti foto">
+                <i class="fa-solid fa-camera"></i>
+            </label>
+            <input type="file" id="imageUpload" accept="image/*">
+        </div>
+
+        <div class="hero-content" id="about">
+            <div class="badge-tkj"><i class="fa-solid fa-network-wired"></i> Teknik Komputer & Jaringan</div>
+            <h1>Angger Tristan Bayumurti</h1>
+            <p>Halo! Saya adalah seorang siswa/spesialis di bidang **Teknik Komputer dan Jaringan (TKJ)**. Berfokus pada konfigurasi jaringan, administrasi server, perawatan perangkat keras komputer, dan instalasi sistem operasi.</p>
+
+            <!-- Informasi Kontak -->
+            <div class="contact-info" id="contact">
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>gerbayyy20@gmail.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>083179093212</span>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="social-media">
+                <a href="https://www.tiktok.com/@gerryangkedua?_r=1&_t=ZS-98D19LsKntB" target="_blank" class="social-btn tiktok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/anggertrstnbayu?igsh=c2cxeHJ1OXhuN2U3" target="_blank" class="social-btn instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://youtube.com/@gerr?si=WUhuzIp4cvvoBv92" target="_blank" class="social-btn youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/191mWooASu/" target="_blank" class="social-btn facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section" id="skills">
+        <h2 class="section-title">Keahlian <span>TKJ</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-solid fa-server"></i>
+                <h3>Computer Networking</h3>
+                <p>Konfigurasi Router MikroTik, Cisco, Subnetting, Routing IP, VLAN, dan Manajemen Bandwidth.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Server Administration</h3>
+                <p>Pengelolaan Server berbasis Linux (Debian/Ubuntu), Instalasi Web Server, DHCP, DNS, & FTP Server.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Hardware & Assembly</h3>
+                <p>Merakit PC, Trouble Shooting hardware, Perawatan jaringan komputer, dan Kertas Kabel LAN (Crimping RJ45).</p>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Network Security</h3>
+                <p>Pengaturan Firewall, monitoring lalu lintas jaringan, dan proteksi dari akses tak dikenal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Angger Tristan Bayumurti. All Rights Reserved. Built with Neon Aesthetics.</p>
+    </footer>
+
+    <!-- JavaScript untuk Fitur Ganti Foto -->
+    <script>
+        const imageUpload = document.getElementById('imageUpload');
+        const profileImage = document.getElementById('profileImage');
+
+        imageUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImage.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
